@@ -1,0 +1,103 @@
+name: Generate Pac-Man contribution graph
+
+on:
+  push:
+    branches: [main, docs/simplify-profile]
+    paths: [.github/workflows/pacman.yml]
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pacman-contribution-graph
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - name: Generate light and dark SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          mkdir -p dist
+          # Use the renderer directly and pin its upstream build by commit and checksum.
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/abozanona/pacman-contribution-graph/70945878b1118303b37b88060fc7145e1a57d7b1/dist/pacman-contribution-graph.min.js \
+            -o pacman.mjs
+          echo 'd7cbb83853ea4ffd73adb862fcfd5f62370beb8592f8dfb3abf750c38b0ff004  pacman.mjs' | sha256sum -c
+          node --input-type=module <<'JS'
+          import { writeFile } from 'node:fs/promises';
+          import { ArcadeRenderer } from './pacman.mjs';
+
+          for (const [gameTheme, suffix] of [['github', ''], ['github-dark', '-dark']]) {
+            const svg = await new Promise((resolve, reject) => {
+              let output;
+              const renderer = new ArcadeRenderer({
+                game: 'pacman',
+                platform: 'github',
+                username: process.env.PROFILE_OWNER,
+                gameTheme,
+                githubSettings: { accessToken: process.env.GH_TOKEN },
+                svgCallback: value => { output = value; },
+                gameOverCallback: () => {
+                  if (typeof output === 'string' && output.includes('<svg') && output.includes('@keyframes')) {
+                    resolve(output);
+                  } else {
+                    reject(new Error('Renderer did not return an animated SVG'));
+                  }
+                },
+              });
+              renderer.start().catch(reject);
+            });
+            await writeFile('dist/pacman-contribution-graph' + suffix + '.svg', svg);
+          }
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pacman-svg
+          path: dist/*.svg
+          if-no-files-found: error
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pacman-svg
+          path: ${{ runner.temp }}/pacman
+      - name: Publish SVGs to output
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/output; then
+            git fetch --depth=1 origin refs/heads/output
+            git switch -C output FETCH_HEAD
+          else
+            status=$?
+            test "$status" -eq 2
+            git switch --orphan output
+          fi
+          cp "$RUNNER_TEMP/pacman/pacman-contribution-graph.svg" .
+          cp "$RUNNER_TEMP/pacman/pacman-contribution-graph-dark.svg" .
+          git add pacman-contribution-graph.svg pacman-contribution-graph-dark.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update Pac-Man contribution graph"
+          git push origin HEAD:refs/heads/output

@@ -56,16 +56,10 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=mangoz34&amp;theme=github_dark">
-    <img width="340" alt="GitHub activity totals for mangoz34" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=mangoz34&amp;theme=github">
-  </picture>
-  <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=mangoz34&amp;theme=github_dark">
-    <img width="700" alt="GitHub contribution history for mangoz34" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=mangoz34&amp;theme=github">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph-dark.svg">
+    <img alt="Pac-Man animation of mangoz34’s GitHub contributions" src="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph.svg">
   </picture>
 </p>
-<p align="center"><a href="https://github.com/mangoz34#contribution-activity">View contribution activity on GitHub</a></p>
 
 
 ---
