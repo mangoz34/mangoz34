@@ -49,7 +49,7 @@ jobs:
                 githubSettings: { accessToken: process.env.GH_TOKEN },
                 svgCallback: value => { output = value; },
                 gameOverCallback: () => {
-                  if (typeof output === 'string' && output.includes('<svg') && output.includes('@keyframes')) {
+                  if (typeof output === 'string' && output.includes('<svg') && output.includes('<animate')) {
                     resolve(output);
                   } else {
                     reject(new Error('Renderer did not return an animated SVG'));
