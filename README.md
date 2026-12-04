@@ -6,17 +6,16 @@
 
 ---
 
-### 🚀 About Me
+### About Me
 
 - 🔧 **Ex-SDE Intern @ TSMC**
-- 🎓 **Currently MS in Electrical and Computer Engineering** at [University of Washington](https://www.washington.edu/)
-- 🎓 **BS in Computer Science** from [National Central University](https://www.ncu.edu.tw/)
-- 🌐 Experienced in **C++, Python, Java, and AWS Cloud services**
-- 📈 Actively learning and exploring new technologies to solve real-world challenges.
+- **MS in Electrical and Computer Engineering** at [University of Washington](https://www.washington.edu/)
+- **BS in Computer Science** from [National Central University](https://www.ncu.edu.tw/)
+- Experienced in **C++, Python, Java, and AWS Cloud services**
 
 ---
 
-### 🔧 Tech Stack
+### Tech Stack
 
 - **Programming Languages:** C/C++, Python, Java, Javascript, TypeScript, Verilog, SQL, Web
 - **Cloud & DevOps:** AWS (EC2, S3, SQS, Lambda), Azure, CI/CD (Jenkins), Docker, Kubernetes
@@ -27,17 +26,16 @@
 
 ---
 
-### 🤝 Connect
+### Connect
 
-- 🌐 Website: [mangoz34.com](https://mangoz34.com/)
-- 📧 Email: [jerryh.chung@outlook.com](mailto:jerryh.chung@outlook.com)
+- [mangoz34.com](https://mangoz34.com/)
+- Email: [jerryh.chung@outlook.com](mailto:jerryh.chung@outlook.com)
 - 💼 LinkedIn: [jchung34](https://www.linkedin.com/in/jchung34)
-- 🔗 GitHub: [github.com/mangoz34](https://github.com/mangoz34)
 
 ---
 <!--
 
-### 📂 Projects
+### Projects
 
 #### Resource Certification (Java)
 - Developed
