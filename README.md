@@ -8,7 +8,7 @@
 
 ### About Me
 
-- 🔧 **Ex-SDE Intern @ TSMC**
+- **Ex-SDE Intern @ TSMC**
 - **MS in Electrical and Computer Engineering** at [University of Washington](https://www.washington.edu/)
 - **BS in Computer Science** from [National Central University](https://www.ncu.edu.tw/)
 - Experienced in **C++, Python, Java, and AWS Cloud services**
