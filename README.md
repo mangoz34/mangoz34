@@ -6,17 +6,16 @@
 
 ---
 
-### 🚀 About Me
+### About Me
 
-- 🔧 **Ex-SDE Intern @ TSMC**
-- 🎓 **Currently MS in Electrical and Computer Engineering** at [University of Washington](https://www.washington.edu/)
-- 🎓 **BS in Computer Science** from [National Central University](https://www.ncu.edu.tw/)
-- 🌐 Experienced in **C++, Python, Java, and AWS Cloud services**
-- 📈 Actively learning and exploring new technologies to solve real-world challenges.
+- **Ex-SDE Intern @ TSMC**
+- **MS in Electrical and Computer Engineering** at [University of Washington](https://www.washington.edu/)
+- **BS in Computer Science** from [National Central University](https://www.ncu.edu.tw/)
+- Experienced in **C++, Python, Java, and AWS Cloud services**
 
 ---
 
-### 🔧 Tech Stack
+### Tech Stack
 
 - **Programming Languages:** C/C++, Python, Java, Javascript, TypeScript, Verilog, SQL, Web
 - **Cloud & DevOps:** AWS (EC2, S3, SQS, Lambda), Azure, CI/CD (Jenkins), Docker, Kubernetes
@@ -27,17 +26,16 @@
 
 ---
 
-### 🤝 Connect
+### Connect
 
-- 🌐 Website: [mangoz34.com](https://mangoz34.com/)
-- 📧 Email: [jerryh.chung@outlook.com](mailto:jerryh.chung@outlook.com)
+- [mangoz34.com](https://mangoz34.com/)
+- Email: [jerryh.chung@outlook.com](mailto:jerryh.chung@outlook.com)
 - 💼 LinkedIn: [jchung34](https://www.linkedin.com/in/jchung34)
-- 🔗 GitHub: [github.com/mangoz34](https://github.com/mangoz34)
 
 ---
 <!--
 
-### 📂 Projects
+### Projects
 
 #### Resource Certification (Java)
 - Developed
@@ -55,13 +53,9 @@
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mangoz34&show_icons=true&theme=radical" alt="GitHub Stats"/>
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=mangoz34&theme=radical" alt="GitHub Streak"/>
-
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph.svg">
-    <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph.svg">
+    <img alt="Pac-Man animation of mangoz34’s GitHub contributions" src="https://raw.githubusercontent.com/mangoz34/mangoz34/output/pacman-contribution-graph.svg">
   </picture>
 </p>
 
